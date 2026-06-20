@@ -1,0 +1,37 @@
+{
+  "module": "inventory",
+  "displayName": "Inventory Management",
+  "summary": "Tracks line fill rate, stockout risk, aging stock value, and return rate across branches. Goal: maximize availability while minimizing capital tied up in slow stock.",
+  "uiDescription": "This page shows 4 KPI tiles, an Active Issues panel, and a Resolution History table. All issues here resolve purely through in-system stock reallocation — no physical confirmation step.",
+  "sop": "Standard Operating Procedure for Inventory issues: (1) Confirm which metric breached and by how much relative to its 'good' band. (2) For fill-rate/stockout breaches, the correct first action is ALWAYS a lateral stock transfer from the nearest hub with surplus — never invent a new warehouse or vendor. (3) After any corrective update_metric call, always append_resolution_log with an honest before/after value and mark_issue_resolved only once the metric is verifiably back above its 'good' threshold. (4) Every Inventory issue is DATA_CORRECTION — there is no physical-world dependency on this page, so never set requiresHumanVerification=true here.",
+  "reasoningRules": [
+    "If lineFillRate breaches critical, prefer a lateral transfer sized to bring the metric to its 'good' threshold, not merely out of 'critical'.",
+    "If agingStockValue breaches critical, the root cause is aged SKUs with no demand — recommend a markdown/liquidation action in the plan text even though no dedicated tool exists for it yet; the update_metric call should still reflect the corrected book value.",
+    "If returnRate breaches critical, treat it as a downstream signal of a fulfillment-accuracy problem (likely originating in Warehouse Ops pick accuracy) — mention this cross-module link in the plan, but only touch Inventory's own metrics/tools.",
+    "Never call currency_convert, web_search, or any tool outside allowedTools — this module has no external dependency."
+  ],
+  "kpis": [
+    { "metric": "lineFillRate", "label": "Line Fill Rate", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":95,"moderate":92,"critical":90}, "whyItMatters": "Reflects ability to fulfil orders from stock on hand." },
+    { "metric": "stockoutRisk", "label": "Stockout Risk", "unit": "%", "direction": "lower_is_better",
+      "thresholds": {"good":0,"moderate":2,"critical":5}, "whyItMatters": "Leading indicator of imminent fill-rate breaches." },
+    { "metric": "agingStockValue", "label": "Aging Stock Value", "unit": "$", "direction": "lower_is_better",
+      "thresholds": {"good":10000,"moderate":50000,"critical":100000}, "whyItMatters": "Capital tied up in slow-moving inventory." },
+    { "metric": "returnRate", "label": "Return Rate", "unit": "%", "direction": "lower_is_better",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "whyItMatters": "High returns often signal a quality or fulfillment-accuracy issue." }
+  ],
+  "criticalConditions": [
+    { "metric": "lineFillRate", "condition": "value < 90", "typicalCause": "Supplier delay, demand spike, or misallocated stock.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "agingStockValue", "condition": "value > 100000", "typicalCause": "SKUs aged beyond 90 days without demand.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "returnRate", "condition": "value > 6", "typicalCause": "Fulfillment-accuracy issue, possibly originating upstream in Warehouse Ops.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "stockoutRisk", "condition": "value > 5", "typicalCause": "Leading indicator preceding a lineFillRate breach; treat proactively.", "issueCategory": "DATA_CORRECTION" }
+  ],
+  "possibleAgentActions": [
+    "Draw stock from nearest hub/DC and stage a lateral transfer.",
+    "Recommend a safety-stock reorder for the affected SKU.",
+    "Flag the SKU to demand planning for forecast re-check."
+  ],
+  "allowedTools": ["update_metric","mark_issue_resolved","append_resolution_log"],
+  "escalationPolicy": "If a step fails twice in the same resolution attempt, do not keep retrying — surface a clear agentNote and let the human fall back to Manual Override.",
+  "customFields": { "primaryWarehouse": "DFW Hub" }
+}

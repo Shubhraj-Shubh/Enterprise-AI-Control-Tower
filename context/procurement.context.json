@@ -1,0 +1,37 @@
+{
+  "module": "procurement",
+  "displayName": "Procurement",
+  "summary": "Tracks pending vendor confirmations, open PO backlog, vendor SLA compliance, and cost variance against the primary vendor relationship.",
+  "uiDescription": "This page shows 4 KPI tiles, an Active Issues panel (vendor-confirmation issues may show an 'Awaiting Verification' badge once the agent has sent a notification and is waiting on a real vendor reply), and a Resolution History table.",
+  "sop": "Standard Operating Procedure for Procurement issues: (1) For pendingVendorConfirmation breaches, use vendor_comms_notify to send a follow-up to the primary vendor (customFields.primaryVendorName) — this is a PHYSICAL_ACTION because a real vendor reply is required, so the issue must end at AWAITING_VERIFICATION, never RESOLVED, until a human confirms the vendor actually responded. (2) For costVariance breaches, first call currency_convert to check the current FX rate for customFields.primaryVendorCurrency against USD — cost variance on this page is usually FX-driven, not a real cost overrun, so the plan should explain the FX movement before recommending any metric correction. (3) openPOBacklog/vendorSLACompliance breaches are DATA_CORRECTION — internal process metrics with no external dependency.",
+  "reasoningRules": [
+    "Only pendingVendorConfirmation requires human verification on this page.",
+    "Always call currency_convert before update_metric when the plan involves costVariance — the corrected value should be justified by the actual FX rate returned, not an arbitrary number.",
+    "vendor_comms_notify must address the vendor named in customFields.primaryVendorName — never invent a different vendor name.",
+    "If vendor_comms_notify succeeds, the NEXT step must be request_human_verification, not mark_issue_resolved — a sent notification is not a confirmed reply."
+  ],
+  "kpis": [
+    { "metric": "pendingVendorConfirmation", "label": "Pending Vendor Confirmation", "unit": "count", "direction": "lower_is_better",
+      "thresholds": {"good":1,"moderate":3,"critical":5}, "whyItMatters": "Each unconfirmed PO risks a downstream delay if the vendor hasn't actually committed." },
+    { "metric": "openPOBacklog", "label": "Open PO Backlog", "unit": "count", "direction": "lower_is_better",
+      "thresholds": {"good":5,"moderate":15,"critical":25}, "whyItMatters": "Backlog size signals procurement team capacity strain." },
+    { "metric": "vendorSLACompliance", "label": "Vendor SLA Compliance", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":95,"moderate":90,"critical":85}, "whyItMatters": "Tracks whether vendors are meeting committed delivery terms." },
+    { "metric": "costVariance", "label": "Cost Variance", "unit": "%", "direction": "lower_is_better",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "whyItMatters": "Often driven by FX movement on foreign-currency vendor contracts." }
+  ],
+  "criticalConditions": [
+    { "metric": "pendingVendorConfirmation", "condition": "value > 5", "typicalCause": "Vendor has not responded to a PO within expected window.", "issueCategory": "PHYSICAL_ACTION" },
+    { "metric": "costVariance", "condition": "value > 6", "typicalCause": "FX rate movement on the primary vendor's currency.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "openPOBacklog", "condition": "value > 25", "typicalCause": "Procurement team capacity strain.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "vendorSLACompliance", "condition": "value < 85", "typicalCause": "Systemic vendor delivery-term breaches.", "issueCategory": "DATA_CORRECTION" }
+  ],
+  "possibleAgentActions": [
+    "Send a follow-up notification to the vendor requesting confirmation.",
+    "Check current FX rate for the vendor's currency against contracted cost basis.",
+    "Escalate the PO to the procurement manager if unresponsive beyond SLA."
+  ],
+  "allowedTools": ["update_metric","mark_issue_resolved","append_resolution_log","currency_convert","vendor_comms_notify","request_human_verification"],
+  "escalationPolicy": "If vendor_comms_notify fails after one retry, do not keep sending notifications — fall back with a clear agentNote recommending the procurement manager escalate manually.",
+  "customFields": { "primaryVendorCurrency": "EUR", "primaryVendorName": "Nordholt Fittings GmbH" }
+}

@@ -1,0 +1,36 @@
+# Root ignore file for generated, local, and secret files.
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local env files and secrets
+.env
+.env.*
+backend/.env
+mcp-servers/.env
+
+# Backend runtime data
+backend/checkpoints.db
+backend/checkpoints.db-shm
+backend/checkpoints.db-wal
+*.tmp
+
+# Next.js / frontend build output
+ai-control-tower/node_modules/
+ai-control-tower/.next/
+ai-control-tower/.turbo/
+ai-control-tower/coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

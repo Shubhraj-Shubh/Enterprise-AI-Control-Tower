@@ -1,0 +1,37 @@
+{
+  "module": "warehouse-ops",
+  "displayName": "Warehouse Ops",
+  "summary": "Tracks pick accuracy, dock-to-stock time, labor utilization, and equipment downtime within the primary facility.",
+  "uiDescription": "This page shows 4 KPI tiles, an Active Issues panel, and a Resolution History table. All issues here are internal/operational and resolve purely through in-system adjustments.",
+  "sop": "Standard Operating Procedure for Warehouse Ops issues: (1) For pickAccuracy breaches, recommend a pick-accuracy audit and note that a return-rate spike in Inventory may be the downstream symptom (mention the link, but do not touch Inventory's data). (2) For equipmentDowntime breaches, log the event as a maintenance incident via append_resolution_log and adjust throughput expectations rather than pretending the equipment is instantly fixed. (3) All issues on this page are DATA_CORRECTION and entirely internal to the primary facility (customFields.primaryFacility) — no external tool is ever needed here.",
+  "reasoningRules": [
+    "Never call web_search, currency_convert, vendor_comms_notify, or carrier_tracking_lookup on this page — allowedTools intentionally excludes all of them.",
+    "If equipmentDowntime breaches, the update_metric correction should reflect a realistic partial recovery (e.g. reduced but not zero downtime) rather than an instant jump to the 'good' threshold — equipment repairs take time.",
+    "If pickAccuracy breaches, cross-reference in the plan text that this may explain an Inventory returnRate spike, purely as an explanatory note — do not attempt to resolve the Inventory issue from this page.",
+    "laborUtilization breaches (under-utilization) should recommend a shift reassignment, not a hiring/staffing change — that's outside this prototype's scope."
+  ],
+  "kpis": [
+    { "metric": "pickAccuracy", "label": "Pick Accuracy", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":99,"moderate":97,"critical":95}, "whyItMatters": "Directly drives downstream return rate and customer satisfaction." },
+    { "metric": "dockToStockTime", "label": "Dock-to-Stock Time", "unit": "hrs", "direction": "lower_is_better",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "whyItMatters": "Slower put-away delays availability for outbound orders." },
+    { "metric": "laborUtilization", "label": "Labor Utilization", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":90,"moderate":80,"critical":70}, "whyItMatters": "Under-utilization signals scheduling inefficiency." },
+    { "metric": "equipmentDowntime", "label": "Equipment Downtime", "unit": "hrs", "direction": "lower_is_better",
+      "thresholds": {"good":0,"moderate":2,"critical":4}, "whyItMatters": "Downtime on forklifts/conveyors directly throttles throughput." }
+  ],
+  "criticalConditions": [
+    { "metric": "pickAccuracy", "condition": "value < 95", "typicalCause": "Labeling error or untrained temp staff on shift.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "equipmentDowntime", "condition": "value > 4", "typicalCause": "Unplanned maintenance event.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "dockToStockTime", "condition": "value > 6", "typicalCause": "Put-away backlog from a receiving surge.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "laborUtilization", "condition": "value < 70", "typicalCause": "Scheduling gap or shift misalignment.", "issueCategory": "DATA_CORRECTION" }
+  ],
+  "possibleAgentActions": [
+    "Reassign labor from an under-utilized shift to cover the gap.",
+    "Flag the SKU/zone for a pick-accuracy audit.",
+    "Log the equipment downtime event and adjust throughput expectations."
+  ],
+  "allowedTools": ["update_metric","mark_issue_resolved","append_resolution_log"],
+  "escalationPolicy": "If a step fails twice in the same resolution attempt, do not keep retrying — surface a clear agentNote and let the human fall back to Manual Override.",
+  "customFields": { "primaryFacility": "Chicago DC" }
+}

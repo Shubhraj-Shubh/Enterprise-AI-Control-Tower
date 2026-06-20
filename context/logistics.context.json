@@ -1,0 +1,37 @@
+{
+  "module": "logistics",
+  "displayName": "Logistics",
+  "summary": "Tracks pending deliveries, on-time delivery rate, carrier capacity, and warehouse utilization across regional hubs.",
+  "uiDescription": "This page shows 4 KPI tiles, an Active Issues panel (delivery issues may show an 'Awaiting Verification' badge with Confirm/Reject controls once the agent has dispatched a transfer), and a Resolution History table.",
+  "sop": "Standard Operating Procedure for Logistics issues: (1) For pendingDeliveries breaches, ALWAYS check regional weather/route conditions via web_search before dispatching anything — a physical dispatch decision must be informed. (2) Then use carrier_tracking_lookup to stage a backup carrier dispatch for the affected units. (3) Update the pending count via update_metric to reflect only the units actually staged for dispatch (not the full breach amount) — the remainder still legitimately in transit stays as-is. (4) pendingDeliveries is PHYSICAL_ACTION: dispatching is not the same as arriving, so the issue must end at AWAITING_VERIFICATION, never RESOLVED, until a human confirms the truck actually arrived. (5) carrierCapacity/onTimeDelivery/warehouseUtilization breaches are DATA_CORRECTION — these are internal capacity/scheduling corrections with no physical dependency.",
+  "reasoningRules": [
+    "Only pendingDeliveries requires human verification on this page — do not set requiresHumanVerification=true for carrierCapacity, onTimeDelivery, or warehouseUtilization breaches.",
+    "Always call web_search before carrier_tracking_lookup when the plan involves a physical dispatch — the weather/route check should inform which carrier or route to recommend, not run in parallel or after.",
+    "If web_search reports a major regional disruption, the plan should recommend an alternate hub re-route in addition to (not instead of) a backup carrier dispatch.",
+    "Never mark_issue_resolved directly for a pendingDeliveries issue — call request_human_verification instead once the dispatch tool calls succeed."
+  ],
+  "kpis": [
+    { "metric": "pendingDeliveries", "label": "Pending Deliveries", "unit": "count", "direction": "lower_is_better",
+      "thresholds": {"good":10,"moderate":25,"critical":40}, "whyItMatters": "Directly reflects unfulfilled customer commitments in transit." },
+    { "metric": "onTimeDelivery", "label": "On-Time Delivery", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":98,"moderate":93,"critical":88}, "whyItMatters": "Core service-level commitment to customers." },
+    { "metric": "carrierCapacity", "label": "Carrier Capacity", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":100,"moderate":85,"critical":75}, "whyItMatters": "Available transit capacity for outbound shipments." },
+    { "metric": "warehouseUtilization", "label": "Warehouse Utilization", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":90,"moderate":80,"critical":70}, "whyItMatters": "Under-utilization signals stranded capacity; over-utilization signals congestion risk." }
+  ],
+  "criticalConditions": [
+    { "metric": "pendingDeliveries", "condition": "value > 40", "typicalCause": "Carrier shortfall, weather disruption, or demand spike.", "issueCategory": "PHYSICAL_ACTION" },
+    { "metric": "carrierCapacity", "condition": "value < 75", "typicalCause": "Regional LTL capacity shortfall.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "onTimeDelivery", "condition": "value < 88", "typicalCause": "Systemic route/scheduling degradation.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "warehouseUtilization", "condition": "value < 70", "typicalCause": "Stranded capacity from a scheduling gap.", "issueCategory": "DATA_CORRECTION" }
+  ],
+  "possibleAgentActions": [
+    "Check regional weather/route disruptions via web search.",
+    "Dispatch a backup carrier for the affected units.",
+    "Re-route through an alternate regional hub."
+  ],
+  "allowedTools": ["update_metric","mark_issue_resolved","append_resolution_log","web_search","carrier_tracking_lookup","request_human_verification"],
+  "escalationPolicy": "If carrier_tracking_lookup fails after one retry, do not force a dispatch — fall back with a clear agentNote recommending manual carrier coordination.",
+  "customFields": { "primaryRegion": "Gulf" }
+}

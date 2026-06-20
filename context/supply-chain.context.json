@@ -1,0 +1,37 @@
+{
+  "module": "supply-chain",
+  "displayName": "Supply Chain",
+  "summary": "Tracks supplier delay, demand forecast accuracy, order cycle time, and active disruption alerts across the network's primary supplier relationships.",
+  "uiDescription": "This page shows 4 KPI tiles, an Active Issues panel (plan + tool trace once an agent run has happened), and a Resolution History table.",
+  "sop": "Standard Operating Procedure for Supply Chain issues: (1) For activeDisruptionAlerts or supplierDelayDays breaches, first call web_search for recent news about the primary supplier (customFields.primarySupplier) and region (customFields.primaryRegion) — the plan must be grounded in what's actually happening, not a generic assumption. (2) Based on the search result, re-time downstream replenishment via update_metric to a realistic revised cycle time. (3) All issues on this page are DATA_CORRECTION — a disruption alert or delay is itself the resolvable data point; there is no physical confirmation step here (that lives downstream, in Logistics).",
+  "reasoningRules": [
+    "Always call web_search before update_metric when the breached metric is activeDisruptionAlerts or supplierDelayDays — the plan should cite what the search found.",
+    "If web_search finds no disruption reported, say so honestly in the plan rather than inventing a cause — the correction may simply be a data-entry anomaly.",
+    "demandForecastAccuracy and orderCycleTime breaches do not need web_search — these are internal forecasting/process corrections.",
+    "Never set requiresHumanVerification=true on this page — Supply Chain issues are always DATA_CORRECTION."
+  ],
+  "kpis": [
+    { "metric": "supplierDelayDays", "label": "Supplier Delay", "unit": "days", "direction": "lower_is_better",
+      "thresholds": {"good":0,"moderate":2,"critical":5}, "whyItMatters": "Directly delays downstream replenishment." },
+    { "metric": "demandForecastAccuracy", "label": "Demand Forecast Accuracy", "unit": "%", "direction": "higher_is_better",
+      "thresholds": {"good":92,"moderate":85,"critical":78}, "whyItMatters": "Poor forecasts cascade into over/under-stock everywhere downstream." },
+    { "metric": "orderCycleTime", "label": "Order Cycle Time", "unit": "days", "direction": "lower_is_better",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "whyItMatters": "Slower cycle time ties up working capital and delays fulfillment." },
+    { "metric": "activeDisruptionAlerts", "label": "Active Disruption Alerts", "unit": "count", "direction": "lower_is_better",
+      "thresholds": {"good":0,"moderate":2,"critical":4}, "whyItMatters": "Each alert represents an external event that may cascade into delay." }
+  ],
+  "criticalConditions": [
+    { "metric": "supplierDelayDays", "condition": "value > 5", "typicalCause": "Raw material shortage or supplier capacity issue.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "activeDisruptionAlerts", "condition": "value > 4", "typicalCause": "News-worthy regional disruption (weather, strike, geopolitical).", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "demandForecastAccuracy", "condition": "value < 78", "typicalCause": "Forecasting model drift or a sudden demand shock.", "issueCategory": "DATA_CORRECTION" },
+    { "metric": "orderCycleTime", "condition": "value > 6", "typicalCause": "Compounding delay across the order pipeline.", "issueCategory": "DATA_CORRECTION" }
+  ],
+  "possibleAgentActions": [
+    "Search recent news for supplier/region disruption context.",
+    "Re-time downstream replenishment schedules.",
+    "Flag affected branches to demand planning for forecast re-check."
+  ],
+  "allowedTools": ["update_metric","mark_issue_resolved","append_resolution_log","web_search"],
+  "escalationPolicy": "If web_search fails, proceed with the DB correction anyway using the best available reasoning, and note in the plan that the external check could not be completed.",
+  "customFields": { "primaryRegion": "Gulf", "primarySupplier": "Rheem Industries" }
+}
