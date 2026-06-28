@@ -1,0 +1,22 @@
+{
+  "module": "warehouse-ops",
+  "metrics": {
+    "pickAccuracy": { "value": 99.2, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":99,"moderate":97,"critical":95}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "dockToStockTime": { "value": 2.3, "unit": "hrs", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "laborUtilization": { "value": 87, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":90,"moderate":80,"critical":70}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "equipmentDowntime": { "value": 4.5, "unit": "hrs", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":0,"moderate":2,"critical":4}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" }
+  },
+  "issues": [
+    {
+      "id": "iss_wh_003", "metric": "equipmentDowntime", "status": "OPEN", "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T08:30:00Z", "currentValue": 4.5, "thresholdBreached": 4,
+      "resolutionMode": null, "stagedPlan": null, "toolTrace": [],
+      "verification": {"status": "NOT_APPLICABLE", "requestedAt": null, "confirmedAt": null}
+    }
+  ],
+  "customFields": { "primaryFacility": "Chicago DC" }
+}

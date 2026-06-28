@@ -1,0 +1,22 @@
+{
+  "module": "procurement",
+  "metrics": {
+    "pendingVendorConfirmation": { "value": 6, "unit": "count", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":1,"moderate":3,"critical":5}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "openPOBacklog": { "value": 6, "unit": "count", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":5,"moderate":15,"critical":25}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "vendorSLACompliance": { "value": 96, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":95,"moderate":90,"critical":85}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "costVariance": { "value": 2.5, "unit": "%", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" }
+  },
+  "issues": [
+    {
+      "id": "iss_pr_007", "metric": "pendingVendorConfirmation", "status": "OPEN", "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T10:50:00Z", "currentValue": 6, "thresholdBreached": 5,
+      "resolutionMode": null, "stagedPlan": null, "toolTrace": [],
+      "verification": {"status": "NOT_APPLICABLE", "requestedAt": null, "confirmedAt": null}
+    }
+  ],
+  "customFields": { "primaryVendorCurrency": "EUR", "primaryVendorName": "Nordholt Fittings GmbH" }
+}

@@ -1,0 +1,22 @@
+{
+  "module": "inventory",
+  "metrics": {
+    "lineFillRate": { "value": 89.4, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":95,"moderate":92,"critical":90}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "stockoutRisk": { "value": 0.5, "unit": "%", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":0,"moderate":2,"critical":5}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "agingStockValue": { "value": 22000, "unit": "$", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":10000,"moderate":50000,"critical":100000}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "returnRate": { "value": 1.5, "unit": "%", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" }
+  },
+  "issues": [
+    {
+      "id": "iss_inv_014", "metric": "lineFillRate", "status": "OPEN", "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T10:04:00Z", "currentValue": 89.4, "thresholdBreached": 90,
+      "resolutionMode": null, "stagedPlan": null, "toolTrace": [],
+      "verification": {"status": "NOT_APPLICABLE", "requestedAt": null, "confirmedAt": null}
+    }
+  ],
+  "customFields": { "primaryWarehouse": "DFW Hub" }
+}

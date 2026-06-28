@@ -1,0 +1,22 @@
+{
+  "module": "supply-chain",
+  "metrics": {
+    "supplierDelayDays": { "value": 0.5, "unit": "days", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":0,"moderate":2,"critical":5}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "demandForecastAccuracy": { "value": 93.5, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":92,"moderate":85,"critical":78}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "orderCycleTime": { "value": 2.1, "unit": "days", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":2,"moderate":4,"critical":6}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "activeDisruptionAlerts": { "value": 5, "unit": "count", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":0,"moderate":2,"critical":4}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" }
+  },
+  "issues": [
+    {
+      "id": "iss_sc_001", "metric": "activeDisruptionAlerts", "status": "OPEN", "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T09:50:00Z", "currentValue": 5, "thresholdBreached": 4,
+      "resolutionMode": null, "stagedPlan": null, "toolTrace": [],
+      "verification": {"status": "NOT_APPLICABLE", "requestedAt": null, "confirmedAt": null}
+    }
+  ],
+  "customFields": { "primaryRegion": "Gulf", "primarySupplier": "Rheem Industries" }
+}

@@ -1,0 +1,22 @@
+{
+  "module": "logistics",
+  "metrics": {
+    "pendingDeliveries": { "value": 45, "unit": "count", "direction": "lower_is_better", "dataType": "number",
+      "thresholds": {"good":10,"moderate":25,"critical":40}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "onTimeDelivery": { "value": 98.5, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":98,"moderate":93,"critical":88}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "carrierCapacity": { "value": 97, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":100,"moderate":85,"critical":75}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" },
+    "warehouseUtilization": { "value": 88, "unit": "%", "direction": "higher_is_better", "dataType": "number",
+      "thresholds": {"good":90,"moderate":80,"critical":70}, "simState":"STABLE", "lastModifiedBy":"SYSTEM" }
+  },
+  "issues": [
+    {
+      "id": "iss_lg_014", "metric": "pendingDeliveries", "status": "OPEN", "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T09:40:00Z", "currentValue": 45, "thresholdBreached": 40,
+      "resolutionMode": null, "stagedPlan": null, "toolTrace": [],
+      "verification": {"status": "NOT_APPLICABLE", "requestedAt": null, "confirmedAt": null}
+    }
+  ],
+  "customFields": { "primaryRegion": "Gulf" }
+}

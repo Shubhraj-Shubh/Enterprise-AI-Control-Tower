@@ -1,0 +1,95 @@
+{
+  "module": "logistics",
+  "metrics": {
+    "pendingDeliveries": {
+      "value": 46.6,
+      "unit": "count",
+      "direction": "lower_is_better",
+      "dataType": "number",
+      "thresholds": {
+        "good": 10,
+        "moderate": 25,
+        "critical": 40
+      },
+      "simState": "STABLE",
+      "lastModifiedBy": "SYSTEM"
+    },
+    "onTimeDelivery": {
+      "value": 98,
+      "unit": "%",
+      "direction": "higher_is_better",
+      "dataType": "number",
+      "thresholds": {
+        "good": 98,
+        "moderate": 93,
+        "critical": 88
+      },
+      "simState": "STABLE",
+      "lastModifiedBy": "SYSTEM"
+    },
+    "carrierCapacity": {
+      "value": 99.5,
+      "unit": "%",
+      "direction": "higher_is_better",
+      "dataType": "number",
+      "thresholds": {
+        "good": 100,
+        "moderate": 85,
+        "critical": 75
+      },
+      "simState": "STABLE",
+      "lastModifiedBy": "SYSTEM"
+    },
+    "warehouseUtilization": {
+      "value": 88.2,
+      "unit": "%",
+      "direction": "higher_is_better",
+      "dataType": "number",
+      "thresholds": {
+        "good": 90,
+        "moderate": 80,
+        "critical": 70
+      },
+      "simState": "STABLE",
+      "lastModifiedBy": "SYSTEM"
+    }
+  },
+  "issues": [
+    {
+      "id": "iss_lg_014",
+      "metric": "pendingDeliveries",
+      "status": "OPEN",
+      "severity": "CRITICAL",
+      "detectedAt": "2026-07-07T09:40:00Z",
+      "currentValue": 46.6,
+      "thresholdBreached": 40,
+      "resolutionMode": null,
+      "stagedPlan": "The plan involves re-attempting the diagnostic search for regional disruptions, identifying and dispatching a backup carrier, and seeking human approval to re-route shipments through an alternate hub to resolve the pending delivery backlog.\n\n1. Retry web search to identify regional weather or infrastructure disruptions affecting delivery routes. [Tool: web_search]\n2. Lookup available backup carriers to handle the excess volume of 45 pending units. [Tool: carrier_tracking_lookup]\n3. Request human verification to approve the re-routing of shipments through an alternate regional hub. [Tool: request_human_verification]\n4. Update the pendingDeliveries metric to reflect the new routing plan. [Tool: update_metric]\n5. Append the resolution details to the log and mark the issue as resolved. [Tool: mark_issue_resolved]",
+      "toolTrace": [
+        {
+          "toolName": "web_search",
+          "input": {
+            "query": "regional weather or infrastructure disruptions affecting delivery routes"
+          },
+          "status": "FAILED",
+          "output": {
+            "status": "FAILED",
+            "error": "unhandled errors in a TaskGroup (1 sub-exception)"
+          }
+        }
+      ],
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "requestedAt": null,
+        "confirmedAt": null
+      },
+      "issueCategory": "PHYSICAL_ACTION",
+      "requiresHumanVerification": true,
+      "nextTool": null,
+      "agentNote": "Step 'web_search' failed: unhandled errors in a TaskGroup (1 sub-exception). Manual action is recommended for this issue."
+    }
+  ],
+  "customFields": {
+    "primaryRegion": "Gulf"
+  }
+}
