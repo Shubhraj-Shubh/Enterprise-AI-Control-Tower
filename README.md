@@ -251,3 +251,7 @@ Enterprise-AI-Control-Tower/
 
 ## 📄 License & Attribution
 Developed at **TCG Digital (Kolkata)** by **Shubhraj Singh Dodiya (IIT Kharagpur)**.
+
+
+---
+*Verified production build & architecture documentation updated as of September 2026.*
