@@ -9,6 +9,7 @@ and the approvals in the demo are a keystroke rather than a real operator. What 
 simulated: the agent graph, the two interrupt gates, the SQLite checkpointer, the MCP tool
 server, the write guard, and every number the evaluation prints.
 
+
 ## Run it
 
 ```bash
@@ -131,3 +132,6 @@ the retrieved chunks that carry them.
   measure whether a generated answer is correct.
 - The approval UI is a keystroke. A real deployment needs identity, an audit trail of who
   approved what, and a rollback path for each tool.
+- The reranker from the work version is not in this cut: it needs a model download, and this folder runs offline with no model.
+
+

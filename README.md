@@ -252,6 +252,10 @@ Enterprise-AI-Control-Tower/
 ## 📄 License & Attribution
 Developed at **TCG Digital (Kolkata)** by **Shubhraj Singh Dodiya (IIT Kharagpur)**.
 
+## Local prototype
+
+`prototype/` is a runnable version of the pipeline: a KPI breach, three scored recovery plans, a human approval gate, one tool call per approval, and a retrieval evaluation over five committed documents. No API key needed.
+
 
 ---
 *Verified production build & architecture documentation updated as of September 2026.*
