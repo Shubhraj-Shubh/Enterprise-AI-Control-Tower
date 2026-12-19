@@ -1,0 +1,21 @@
+{
+  "module": "logistics",
+  "as_of": "2026-12-18T09:00:00Z",
+  "metrics": {
+    "fill_rate": {"value": 0.78, "thresholds": {"good": 0.95, "warning": 0.85}},
+    "on_time_dispatch": {"value": 0.86, "thresholds": {"good": 0.95, "warning": 0.90}},
+    "cost_per_unit": {"value": 41.5, "thresholds": {"good": 35.0, "warning": 45.0}}
+  },
+  "inventory": {
+    "SKU-118": {"hub": "Mumbai", "on_hand": 120, "committed": 240},
+    "SKU-118-PUN": {"hub": "Pune", "on_hand": 210, "committed": 60},
+    "SKU-204": {"hub": "Mumbai", "on_hand": 90, "committed": 95}
+  },
+  "shipments": [
+    {"id": "SHP-4471", "sku": "SKU-118", "units": 120, "from": "Pune", "to": "Mumbai", "mode": "road", "weight_kg": 480, "due": "2026-12-19"},
+    {"id": "SHP-4482", "sku": "SKU-118", "units": 60, "from": "Chennai", "to": "Mumbai", "mode": "rail", "weight_kg": 240, "due": "2026-12-22"},
+    {"id": "SHP-4490", "sku": "SKU-204", "units": 45, "from": "Mumbai", "to": "Pune", "mode": "road", "weight_kg": 180, "due": "2026-12-20"}
+  ],
+  "stock_upload": {"file": "stock_2026_12_17.csv", "rows": 4218, "rejected_rows": 37, "status": "published_with_errors"},
+  "resolutions": []
+}

@@ -1,0 +1,6 @@
+.checkpoints.db
+data/erp_state.json.tmp
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

@@ -1,0 +1,4 @@
+langgraph>=0.2,<0.4
+langgraph-checkpoint-sqlite>=2.0
+mcp<2
+pytest>=8.0

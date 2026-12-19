@@ -1,0 +1,8 @@
+{
+  "module": "logistics",
+  "metric": "fill_rate",
+  "value": 0.78,
+  "threshold": 0.85,
+  "detected_at": "2026-12-18T09:02:00Z",
+  "note": "Fill rate at the Mumbai hub fell to 0.78 after the 17 December stock upload. 37 rows were rejected."
+}
